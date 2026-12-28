@@ -2,10 +2,9 @@
 
 A simple task management app built with React and FastAPI.
 Create tasks, mark them as done, and delete them. Data is stored in a SQLite database.
-![TaskBoard screenshot](screenshots/home.png)
+![TaskBoard screenshot](screenshot/home.png)
 
 ## Features
-
 - Add new tasks
 - Mark tasks as done / not done
 - Delete tasks
