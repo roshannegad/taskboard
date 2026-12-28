@@ -76,3 +76,5 @@ The app runs at http://localhost:5173
 - Deploy the app online
 
 ## Author
+
+Ali
