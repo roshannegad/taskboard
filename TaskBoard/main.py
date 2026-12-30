@@ -6,6 +6,7 @@ class Task(SQLModel, table=True):
     id: int | None = Field(default=None, primary_key=True)
     title: str
     done: bool = False
+    description: str = ""
 
 engine = create_engine("sqlite:///tasks.db")
 
@@ -61,3 +62,4 @@ def delete_task(task_id: int):
         session.delete(task)
         session.commit()
         return {"deleted": task_id}
+
