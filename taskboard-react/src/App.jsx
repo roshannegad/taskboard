@@ -5,6 +5,7 @@ const API = "http://localhost:8000";
 export default function App() {
   const [tasks, setTasks] = useState([]);
   const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
 
   const load = async () => {
     const res = await fetch(`${API}/tasks`);
@@ -21,9 +22,10 @@ export default function App() {
     await fetch(`${API}/tasks`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ title, done: false }),
+      body: JSON.stringify({ title, done: false, description }),
     });
     setTitle("");
+    setDescription("")
     load();
   };
 
@@ -50,15 +52,17 @@ export default function App() {
           onChange={(e) => setTitle(e.target.value)}
           placeholder="New task"
         />
+        <input value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Description" />
         <button type="submit">Add</button>
       </form>
       <ul>
         {tasks.map((t) => (
-          <li key={t.id}>
+          <li key={t.id} style={{ border: "1px solid #ccc", borderRadius: 8, padding: 8, marginBottom: 8, listStyle: "none" }}>
             <input type="checkbox" checked={t.done} onChange={() => toggle(t)} />
             <span style={{ textDecoration: t.done ? "line-through" : "none" }}>
               {t.title}
             </span>
+            <small style={{ margin: "0 16px", color: "gray" }}>{t.description}</small>
             <button onClick={() => remove(t.id)}>Delete</button>
           </li>
         ))}
