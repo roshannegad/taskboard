@@ -6,6 +6,7 @@ export default function App() {
   const [tasks, setTasks] = useState([]);
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
+  const [filter, setFilter] = useState("all");
 
   const load = async () => {
     const res = await fetch(`${API}/tasks`);
@@ -42,7 +43,7 @@ export default function App() {
     await fetch(`${API}/tasks/${id}`, { method: "DELETE" });
     load();
   };
-
+const shown = tasks.filter(t => filter === "all" ? true : filter === "done" ? t.done : !t.done);
   return (
     <div style={{ maxWidth: 480, margin: "40px auto", fontFamily: "sans-serif" }}>
       <h1>TaskBoard</h1>
@@ -55,8 +56,13 @@ export default function App() {
         <input value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Description" />
         <button type="submit">Add</button>
       </form>
+      <div style={{ margin: "12px 0", display: "flex", gap: 8, justifyContent: "center" }}>
+  <button style={{ background: "#2563eb", color: "white", border: "none", padding: "6px 12px", borderRadius: 6 }} onClick={() => setFilter("all")}>All</button>
+  <button style={{ background: "#2454eb", color: "white", border: "none", padding: "6px 12px", borderRadius: 6 }}onClick={() => setFilter("done")}>Done</button>
+  <button style={{ background: "#2563eb", color: "white", border: "none", padding: "6px 12px", borderRadius: 6 }}onClick={() => setFilter("todo")}>To do</button>
+</div>
       <ul>
-        {tasks.map((t) => (
+        {shown.map((t) => (
           <li key={t.id} style={{ border: "1px solid #ccc", borderRadius: 8, padding: 8, marginBottom: 8, listStyle: "none" }}>
             <input type="checkbox" checked={t.done} onChange={() => toggle(t)} />
             <span style={{ textDecoration: t.done ? "line-through" : "none" }}>
