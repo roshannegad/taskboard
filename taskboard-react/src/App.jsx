@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const API = "http://localhost:8000";
+const API = "https://taskboard-df767.containers.snapdeploy.app";
 
 export default function App() {
   const [tasks, setTasks] = useState([]);
