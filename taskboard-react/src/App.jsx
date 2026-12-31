@@ -44,6 +44,8 @@ export default function App() {
     load();
   };
 const shown = tasks.filter(t => filter === "all" ? true : filter === "done" ? t.done : !t.done);
+const doneCount = tasks.filter(t => t.done).length
+const todoCount = tasks.length - doneCount
   return (
     <div style={{ maxWidth: 480, margin: "40px auto", fontFamily: "sans-serif" }}>
       <h1>TaskBoard</h1>
@@ -60,6 +62,10 @@ const shown = tasks.filter(t => filter === "all" ? true : filter === "done" ? t.
   <button style={{ background: "#2563eb", color: "white", border: "none", padding: "6px 12px", borderRadius: 6 }} onClick={() => setFilter("all")}>All</button>
   <button style={{ background: "#2454eb", color: "white", border: "none", padding: "6px 12px", borderRadius: 6 }}onClick={() => setFilter("done")}>Done</button>
   <button style={{ background: "#2563eb", color: "white", border: "none", padding: "6px 12px", borderRadius: 6 }}onClick={() => setFilter("todo")}>To do</button>
+</div>
+<p>Done: {doneCount} / To do: {todoCount}</p>
+<div style={{ background: "#ddd", borderRadius: 6, height: 12 }}>
+  <div style={{ width: `${tasks.length ? (doneCount / tasks.length) * 100 : 0}%`, background: "#16a34a", height: 12, borderRadius: 6 }} />
 </div>
       <ul>
         {shown.map((t) => (
